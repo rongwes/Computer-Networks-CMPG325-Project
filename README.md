@@ -50,20 +50,20 @@ The project is divided into three main parts:
 CMPG325-NetworkProject/
 │
 ├── topologies/
-│ ├── bus_topology.pkt
-│ ├── star_topology.pkt
-│ ├── ring_topology.pkt
-│ ├── mesh_topology.pkt
-│ ├── extended_star_topology.pkt
-│ └── hybrid_topology.pkt
+│   ├── bus_topology.pkt
+│   ├── star_topology.pkt
+│   ├── ring_topology.pkt
+│   ├── mesh_topology.pkt
+│   ├── extended_star_topology.pkt
+│   └── hybrid_topology.pkt
 │
 ├── screenshots/
-│ ├── bus_topology.png
-│ ├── star_topology.png
-│ ├── ring_topology.png
-│ ├── mesh_topology.png
-│ ├── extended_star_topology.png
-│ └── hybrid_topology.png
+│   ├── bus_topology.png
+│   ├── star_topology.png
+│   ├── ring_topology.png
+│   ├── mesh_topology.png
+│   ├── extended_star_topology.png
+│   └── hybrid_topology.png
 │
 └── README.md
 
