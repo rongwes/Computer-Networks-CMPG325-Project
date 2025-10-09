@@ -1,4 +1,4 @@
-# 🌐 CMPG 325 — Computer Networks Semester Project (2025)
+# 🌐 CMPG 325 - Computer Networks Semester Long Project (2025)
 
 **North-West University (NWU)**  
 **Department of Computer Science**  
@@ -48,6 +48,7 @@ The project is divided into three main parts:
 
 ## 🧰 Folder Structure
 
+```
 📁 CMPG325-NetworkProject/
 │
 ├── 📂 topologies/
@@ -67,7 +68,7 @@ The project is divided into three main parts:
 │ └── 🖼️ hybrid_topology.png
 │
 └── 📄 README.md
-
+```
 ---
 
 ## 🚀 Quick Navigation
