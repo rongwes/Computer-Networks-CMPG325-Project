@@ -84,3 +84,118 @@ Jump directly to a topology section:
 
 ---
 
+## 🖧 Bus Topology
+
+### 📘 Overview
+The **Bus topology** was simulated in **Cisco Packet Tracer** using a single **Hub (Hub0)** that acts as the shared communication backbone.  
+All six computers (PC0–PC5) are connected directly to the hub using **Copper Straight-Through cables**, representing a single broadcast domain.  
+This setup replicates how early Ethernet networks using coaxial cables operated, where all nodes shared a common communication medium.
+
+---
+
+### ⚙️ Network Configuration
+
+| Device | IPv4 Address | Subnet Mask | IPv6 Address | Default Gateway |
+|---------|---------------|--------------|---------------|-----------------|
+| PC0 | 192.168.1.1 | 255.255.255.0 | 2001:db8:1::1/64 | N/A |
+| PC1 | 192.168.1.2 | 255.255.255.0 | 2001:db8:1::2/64 | N/A |
+| PC2 | 192.168.1.3 | 255.255.255.0 | 2001:db8:1::3/64 | N/A |
+| PC3 | 192.168.1.4 | 255.255.255.0 | 2001:db8:1::4/64 | N/A |
+| PC4 | 192.168.1.5 | 255.255.255.0 | 2001:db8:1::5/64 | N/A |
+| PC5 | 192.168.1.6 | 255.255.255.0 | 2001:db8:1::6/64 | N/A |
+
+All devices belong to the same IPv4 and IPv6 subnet, allowing direct communication without the need for a router.
+
+---
+
+### 🌐 Protocols Used
+
+| Protocol | Purpose |
+|-----------|----------|
+| **ARP (Address Resolution Protocol)** | Resolves IP addresses to MAC addresses before communication begins. |
+| **ICMP (Internet Control Message Protocol)** | Used for connectivity testing through ping commands. |
+| **IPv6 NDP (Neighbor Discovery Protocol)** | Handles IPv6 address resolution and neighbor verification. |
+
+---
+
+### 🧩 Topology Design
+
+- 6 end devices (PC0–PC5)
+- 1 Hub (Hub0) — acts as the shared medium
+- 6 Copper Straight-Through cables (each connecting a PC to Hub0)
+- No router or switch used (single network segment)
+
+📷 **Topology Diagram:**
+
+<p align="center">
+  <img src="screenshots/bus_topology.png" alt="Network Topologies Overview" width="700">
+</p>
+
+---
+
+### 🧠 Simulation Process
+
+1. **Setup**  
+   - All PCs were connected to **Hub0** using Copper Straight-Through cables.
+   - Each PC was manually assigned IPv4 and IPv6 addresses.
+
+2. **Testing with Simulation Mode**  
+   - **ARP Requests** were observed as broadcasts from one PC to all others.  
+   - **ICMP Echo Requests (Ping)** were used to confirm connectivity.  
+   - The hub forwarded frames to all connected devices, mimicking a real bus medium.
+
+3. **Connectivity Results**  
+   - Every PC could successfully ping every other PC.  
+   - IPv4 and IPv6 communication both tested successfully.
+
+---
+
+### 🧪 Connectivity Test Results
+
+| Source | Destination | Protocol | Result |
+|---------|--------------|-----------|--------|
+| PC0 | PC3 | ICMP (Ping) | ✅ Successful |
+| PC1 | PC5 | ICMP (Ping) | ✅ Successful |
+| PC2 | PC4 | ICMP (Ping) | ✅ Successful |
+| PC0 | PC1 | IPv6 Ping | ✅ Successful |
+| PC3 | PC5 | IPv6 Ping | ✅ Successful |
+
+---
+
+### 🔒 Security and Limitations
+
+| Aspect | Description |
+|--------|--------------|
+| **Security** | None implemented — all devices share the same collision and broadcast domain. |
+| **Limitation** | High possibility of collisions and degraded performance as more devices are added. |
+| **Reliability** | If the hub fails, the entire network goes down (single point of failure). |
+
+---
+
+### 💭 Reflection
+
+This Bus topology demonstrates how early Ethernet networks operated using a single shared communication backbone.  
+Although cost-effective and simple to configure, this design is inefficient for modern networks due to data collisions, limited scalability, and lack of fault tolerance.  
+
+Modern networks use **Switches (Star Topology)** or **Routers (Hybrid)** to improve performance and segmentation.
+
+---
+
+### 📁 Files Included
+| File | Description |
+|------|--------------|
+| `bus_topology.pkt` | Cisco Packet Tracer simulation file |
+| `screenshots/bus_topology.png` | Screenshot of the topology |
+
+---
+
+### 🧾 Summary
+
+✅ **IPv4 and IPv6 Configuration**  
+✅ **ARP and ICMP Simulation**  
+✅ **Successful Connectivity Tests**  
+✅ **Full Documentation on GitHub**
+
+---
+
+
