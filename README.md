@@ -26,9 +26,9 @@ The project is divided into three main parts:
 | No. | Topology Type | Description | File |
 |-----|----------------|-------------|------|
 | 1 | [Bus Topology](#-bus-topology) | All nodes share one communication backbone through a hub. | `bus_topology.pkt` |
-| 2 | [Star Topology](#-star-topology) | Each device connects to a central switch, improving performance. | `star_topology.pkt` |
-| 3 | [Ring Topology](#-ring-topology) | Devices form a closed loop for equal data access. | `ring_topology.pkt` |
-| 4 | [Mesh Topology](#-mesh-topology) | Multiple connections between nodes for redundancy. | `mesh_topology.pkt` |
+| 2 | [Mesh Topology](#-mesh-topology) | Multiple connections between nodes for redundancy. | `mesh_topology.pkt` |
+| 3 | [Star Topology](#-star-topology) | Each device connects to a central switch, improving performance. | `star_topology.pkt` | 
+| 4 | [Ring Topology](#-ring-topology) | Devices form a closed loop for equal data access. | `ring_topology.pkt` |
 | 5 | [Extended Star Topology](#-extended-star-topology) | Multiple switches extend the star structure for scalability. | `extended_star_topology.pkt` |
 | 6 | [Hybrid Topology](#-hybrid-topology) | Combines features of other topologies, with VLAN segmentation and IPv6. | `hybrid_topology.pkt` |
 
@@ -53,17 +53,17 @@ The project is divided into three main parts:
 │
 ├── 📂 topologies/
 │ ├── 🧩 bus_topology.pkt
-│ ├── 🧩 star_topology.pkt
-│ ├── 🧩 ring_topology.pkt
 │ ├── 🧩 mesh_topology.pkt
+│ ├── 🧩 star_topology.pkt 
+│ ├── 🧩 ring_topology.pkt
 │ ├── 🧩 extended_star_topology.pkt
 │ └── 🧩 hybrid_topology.pkt
 │
 ├── 🖼️ screenshots/
 │ ├── 🖼️ bus_topology.png
-│ ├── 🖼️ star_topology.png
-│ ├── 🖼️ ring_topology.png
 │ ├── 🖼️ mesh_topology.png
+│ ├── 🖼️ star_topology.png 
+│ ├── 🖼️ ring_topology.png
 │ ├── 🖼️ extended_star_topology.png
 │ └── 🖼️ hybrid_topology.png
 │
@@ -76,9 +76,9 @@ The project is divided into three main parts:
 Jump directly to a topology section:
 
 - [🖧 Bus Topology](#-bus-topology)
-- [⭐ Star Topology](#-star-topology)
-- [🔁 Ring Topology](#-ring-topology)
 - [🌐 Mesh Topology](#-mesh-topology)
+- [⭐ Star Topology](#-star-topology) 
+- [🔁 Ring Topology](#-ring-topology)
 - [🌟 Extended Star Topology](#-extended-star-topology)
 - [⚡ Hybrid Topology](#-hybrid-topology)
 - [📹 Video Demonstration](#-video-demonstration)
@@ -197,6 +197,97 @@ Modern networks use **Switches (Star Topology)** or **Routers (Hybrid)** to impr
 ✅ **ARP and ICMP Simulation**  
 ✅ **Successful Connectivity Tests**  
 ✅ **Full Documentation on GitHub**
+
+---
+
+# 🌐 Mesh Topology
+
+## 📘 Overview
+The **Mesh topology** provides high redundancy and reliability through multiple interconnections between switches and PCs.  
+In this setup, **5 switches** and **5 PCs** were used, ensuring that data can travel along multiple paths.  
+This design improves **fault tolerance** - if one link or switch fails, communication can still continue through alternate routes.
+
+---
+
+## ⚙️ Network Configuration
+
+| **Device** | **IPv4 Address** | **Subnet Mask** | **IPv6 Address** | **Default Gateway** |
+|-------------|------------------|------------------|------------------|---------------------|
+| PC0 | 192.168.1.1 | 255.255.255.0 | FD00::1/64 | N/A |
+| PC1 | 192.168.1.2 | 255.255.255.0 | FD00::2/64 | N/A |
+| PC2 | 192.168.1.3 | 255.255.255.0 | FD00::3/64 | N/A |
+| PC3 | 192.168.1.4 | 255.255.255.0 | FD00::4/64 | N/A |
+| PC4 | 192.168.1.5 | 255.255.255.0 | FD00::5/64 | N/A |
+
+Each PC connects to its respective switch and switches are interconnected to form a **full mesh**.  
+All devices belong to the same **IPv4** and **IPv6** network for seamless communication.
+
+---
+
+## 🔒 Switch Security Configuration
+
+Each switch was configured with:
+
+- **User mode password**
+- **Privileged EXEC mode password**
+- **VTY (line 0–4) password**
+- **Password encryption enabled**
+- **MOTD banner:** “No unauthorized access is allowed”
+- **Unused interfaces (Fa0/6–24)** shut down
+- **Configuration saved** to NVRAM
+
+---
+
+## 🧩 Topology Design
+
+- **5 PCs**
+- **5 Switches** (fully interconnected)
+- **10 Copper Crossover cables** for switch to switch connections
+- **6 Copper Straight-Through cables** for switch to PC connections
+
+---
+
+## 📷 Topology Diagram
+
+<p align="center">
+  <img src="screenshots/mesh_topology.png" alt="Mesh Topology" width="700">
+</p>
+
+---
+
+## 🌐 Protocols Used
+
+| **Protocol** | **Purpose** |
+|---------------|-------------|
+| **ARP** | Resolves IP to MAC addresses |
+| **ICMP** | Tests end-to-end connectivity |
+| **NDP** | Verifies IPv6 neighbor connections |
+
+---
+
+## 🧪 Connectivity Test Results
+
+| **Source** | **Destination** | **Protocol** | **Result** |
+|-------------|------------------|---------------|-------------|
+| PC0 | PC3 | ICMP (Ping) | ✅ Successful |
+| PC1 | PC5 | IPv6 Ping | ✅ Successful |
+| PC2 | PC4 | ARP + ICMP | ✅ Successful |
+
+---
+
+## 💭 Reflection
+
+The **Mesh topology** proved highly **fault-tolerant** — any single link failure did not disrupt communication.  
+However, it is **expensive and complex** to wire, making it less practical for large networks.  
+It’s ideal for **critical environments** requiring maximum reliability, such as **data centers** or **backbone networks**.
+
+---
+
+### 📁 Files Included
+| File | Description |
+|------|--------------|
+| `mesh_topology.pkt` | Cisco Packet Tracer simulation file |
+| `screenshots/mesh_topology.png` | Screenshot of the topology |
 
 ---
 
