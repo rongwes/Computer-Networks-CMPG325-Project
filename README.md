@@ -2,8 +2,8 @@
 
 **North West University (NWU)**  
 **Department of Computer Science**  
-**Student Name:** *Morongwe Molaba*
-**Student Number:** *36544035*
+**Student Name:** *Morongwe Molaba*  
+**Student Number:** *36544035*  
 **Module:** CMPG 325 - Computer Networks  
 **Project:** Network Topologies Design & Simulation using Cisco Packet Tracer  
 **Submission Deadline:** 13 October 2025 @ 23:55  
