@@ -557,3 +557,126 @@ Modern networks mitigate this by using **dual rings** or **redundant paths**.
 | `screenshots/ring_topology.png` | Screenshot of the topology |
 
 ---
+
+# 🌟 Extended Star Topology
+
+## 📘 Overview
+The **Extended Star topology** combines multiple switches (**5**) connected in a hierarchy, with **12 PCs** distributed across them.  
+This structure is **scalable** and suitable for **larger networks** like offices or labs.
+
+---
+
+## ⚙️ Network Configuration
+
+| **Device** | **IPv4 Address** | **IPv6 Address** | **Default Gateway** |
+|-------------|------------------|------------------|---------------------|
+| PC0 | 192.168.50.1 | FD50::1/64 | N/A |
+| PC1 | 192.168.50.2 | FD50::2/64 | N/A |
+| PC2 | 192.168.50.3 | FD50::3/64 | N/A |
+| PC3 | 192.168.50.4 | FD50::4/64 | N/A |
+| PC4 | 192.168.50.5 | FD50::5/64 | N/A |
+| PC5 | 192.168.50.6 | FD50::6/64 | N/A |
+| PC6 | 192.168.50.7 | FD50::7/64 | N/A |
+| PC7 | 192.168.50.8 | FD50::8/64 | N/A |
+| PC8 | 192.168.50.9 | FD50::9/64 | N/A |
+| PC9 | 192.168.50.10 | FD50::10/64 | N/A |
+| PC10 | 192.168.50.11 | FD50::11/64 | N/A |
+| PC11 | 192.168.50.12 | FD50::12/64 | N/A |
+
+---
+
+## 🔒 Switch Security Configuration
+
+Each switch was configured with:
+
+- **User mode password**
+- **Privileged EXEC mode password**
+- **VTY password**
+- **Password encryption** enabled
+- **MOTD banner:** “No unauthorized access is allowed”
+- **Unused interfaces (Fa0/4–24)** shut down
+- **Configuration saved** to NVRAM
+
+---
+
+### 🌐 Protocols Used
+
+| Protocol | Purpose |
+|-----------|----------|
+| **ARP (Address Resolution Protocol)** | Resolves IP addresses to MAC addresses before communication begins. |
+| **ICMP (Internet Control Message Protocol)** | Used for connectivity testing through ping commands. |
+| **IPv6 NDP (Neighbor Discovery Protocol)** | Handles IPv6 address resolution and neighbor verification. |
+
+---
+
+## 🧩 Topology Design
+
+- **12 PCs**
+- **5 Switches**
+- **4 Copper Crossover cables** for switch to switch connections
+- **12 Copper Straight Through cables** for switch to PC connections
+
+---
+
+## 📷 Topology Diagram
+
+<p align="center">
+  <img src="screenshots/extended_star_topology.png" alt="Extended Star Topology" width="700">
+</p>
+
+---
+
+### 🧠 Simulation Process
+
+1. **Setup**  
+   - Five switches were used to connect 12 PCs in a hierarchical structure.
+   - Each PC was assigned IPv4 and IPv6 addresses manually.
+   - One core switch connected to four access switches, forming the extended star pattern.
+
+2. **Testing with Simulation Mode**  
+   - ARP and NDP were used for MAC resolution and ICMP Ping verified communication across all PCs.
+   - Connectivity was tested both within the same switch and between different switches.
+   - All inter-switch connections functioned properly with no packet loss.
+  
+3. **Connectivity Results**  
+   - Every PC successfully pinged devices connected to other switches.
+   - IPv4 and IPv6 communications both confirmed.
+
+---
+
+### 🧪 Connectivity Test Results
+
+| Source | Destination | Protocol | Result |
+|---------|--------------|-----------|--------|
+| PC0 | PC10 | ICMP (Ping) | ✅ Successful |
+| PC2 | PC6 | ICMPv6 (Ping) | ✅ Successful |
+| PC4 | PC11 | ICMP (Ping) | ✅ Successful |
+| PC5 | PC7 | ICMPv6 (Ping) | ✅ Successful |
+
+---
+
+### 🔒 Security and Limitations
+
+| Aspect | Description |
+|--------|--------------|
+| **Security** | High - traffic passes through multiple managed switches, allowing administrators to implement VLANs, port security and access control. |
+| **Limitation** | The network still depends on the core switch — if it fails, communication between branches stops. |
+| **Reliability** | Very High - device or cable failure in one branch does not affect other branches. |
+| **Scalability** | Excellent - easy to expand by adding new switches or PCs to the network’s branches. Ideal for medium to large organizations. |
+
+---
+
+## 💭 Reflection
+
+This topology merges **hierarchical scalability** and **fault isolation**.  
+It’s highly practical for **real-world organizations** and **campus networks**, where multiple departments connect under one main switch.
+
+---
+
+### 📁 Files Included
+| File | Description |
+|------|--------------|
+| `extended_star_topology.pkt` | Cisco Packet Tracer simulation file |
+| `screenshots/extended_star_topology.png` | Screenshot of the topology |
+
+---
