@@ -1,8 +1,9 @@
 # 🌐 CMPG 325 - Computer Networks Semester Long Project (2025)
 
-**North-West University (NWU)**  
+**North West University (NWU)**  
 **Department of Computer Science**  
-**Student Name:** *Morongwe Molaba*  
+**Student Name:** *Morongwe Molaba*
+**Student Number:** 36544035
 **Module:** CMPG 325 - Computer Networks  
 **Project:** Network Topologies Design & Simulation using Cisco Packet Tracer  
 **Submission Deadline:** 13 October 2025 @ 23:55  
@@ -191,15 +192,6 @@ Modern networks use **Switches (Star Topology)** or **Routers (Hybrid)** to impr
 
 ---
 
-### 🧾 Summary
-
-✅ **IPv4 and IPv6 Configuration**  
-✅ **ARP and ICMP Simulation**  
-✅ **Successful Connectivity Tests**  
-✅ **Full Documentation on GitHub**
-
----
-
 # 🌐 Mesh Topology
 
 ## 📘 Overview
@@ -230,11 +222,21 @@ Each switch was configured with:
 
 - **User mode password**
 - **Privileged EXEC mode password**
-- **VTY (line 0–4) password**
+- **VTY password**
 - **Password encryption enabled**
 - **MOTD banner:** “No unauthorized access is allowed”
 - **Unused interfaces (Fa0/6–24)** shut down
 - **Configuration saved** to NVRAM
+
+---
+
+### 🌐 Protocols Used
+
+| Protocol | Purpose |
+|-----------|----------|
+| **ARP (Address Resolution Protocol)** | Resolves IP addresses to MAC addresses before communication begins. |
+| **ICMP (Internet Control Message Protocol)** | Used for connectivity testing through ping commands. |
+| **IPv6 NDP (Neighbor Discovery Protocol)** | Handles IPv6 address resolution and neighbor verification. |
 
 ---
 
@@ -255,23 +257,46 @@ Each switch was configured with:
 
 ---
 
-## 🌐 Protocols Used
+### 🧠 Simulation Process
 
-| **Protocol** | **Purpose** |
-|---------------|-------------|
-| **ARP** | Resolves IP to MAC addresses |
-| **ICMP** | Tests end-to-end connectivity |
-| **NDP** | Verifies IPv6 neighbor connections |
+1. **Setup**  
+   - Each switch was connected to every other switch using **Copper Cross-Over cables** to form a full mesh network.
+   - Each PC was connected to a switch using **Copper Straight-Through cables**
+   - Devices were manually assigned IP addresses in the range **192.168.1.1 – 192.168.1.6** with subnet mask **255.255.255.0**.  
+
+2. **Testing with Simulation Mode**  
+   - **ARP Requests** confirmed address resolution between PCs.  
+   - **ICMP Echo Requests (Ping)** verified connectivity between all nodes.  
+   - Each link was tested individually to ensure redundancy worked correctly.
+
+3. **Connectivity Results**  
+   - Every PC could successfully ping every other PC directly.  
+   - Network redundancy was verified by disabling a single link — communication still succeeded via alternate paths.
+
 
 ---
 
 ## 🧪 Connectivity Test Results
 
-| **Source** | **Destination** | **Protocol** | **Result** |
-|-------------|------------------|---------------|-------------|
-| PC0 | PC3 | ICMP (Ping) | ✅ Successful |
-| PC1 | PC5 | IPv6 Ping | ✅ Successful |
-| PC2 | PC4 | ARP + ICMP | ✅ Successful |
+| Source | Destination | Protocol | Result |
+|---------|--------------|-----------|--------|
+| PC0 | PC1 | ARP + ICMP  | ✅ Successful |
+| PC0 | PC2 | NDP + ICMP  | ✅ Successful |
+| PC1 | PC3 | ARP + ICMP  | ✅ Successful |
+| PC2 | PC4 | ARP + ICMP  | ✅ Successful |
+| PC3 | PC5 | NDP + ICMP  | ✅ Successful |
+| PC4 | PC0 | NDP + ICMP  | ✅ Successful |
+
+---
+
+### 🔒 Security and Limitations
+
+| Aspect | Description |
+|--------|--------------|
+| **Security** | Very secure - no single device controls traffic and data can use multiple routes. |
+| **Limitation** | Complex and expensive to maintain due to the large number of connections required. |
+| **Reliability** | Extremely high - multiple redundant paths prevent complete network failure. |
+| **Scalability** | Poor - adding new devices increases the number of required connections exponentially. |
 
 ---
 
@@ -291,4 +316,113 @@ It’s ideal for **critical environments** requiring maximum reliability, such a
 
 ---
 
+# ⭐ Star Topology
+
+## 📘 Overview
+The **Star topology** centers around a single switch (**Switch0**) with **6 PCs** connected to it.  
+This is the most common topology in modern LANs, providing **centralized management** and **improved performance**.
+
+---
+
+## ⚙️ Network Configuration
+
+| **Device** | **IPv4 Address** | **Subnet Mask** | **IPv6 Address** | **Default Gateway** |
+|-------------|------------------|------------------|------------------|---------------------|
+| PC0 | 192.168.10.1 | 255.255.255.0 | FD10:10::1/64 | N/A |
+| PC1 | 192.168.10.2 | 255.255.255.0 | FD10:10::2/64 | N/A |
+| PC2 | 192.168.10.3 | 255.255.255.0 | FD10:10::3/64 | N/A | 
+| PC3 | 192.168.10.4 | 255.255.255.0 | FD10:10::4/64 | N/A |
+| PC4 | 192.168.10.5 | 255.255.255.0 | FD10:10::5/64 | N/A |
+| PC5 | 192.168.10.6 | 255.255.255.0 | FD10:10::6/64 | N/A |
+
+---
+
+## 🔒 Switch Security Configuration
+
+Each switch was configured with:
+
+- **User mode password**
+- **Privileged EXEC mode password**
+- **VTY password**
+- **Password encryption** enabled
+- **MOTD banner:** “No unauthorized access is allowed”
+- **Unused interfaces (Fa0/7–24)** shut down
+- **Configuration saved** to NVRAM
+
+---
+
+### 🌐 Protocols Used
+
+| Protocol | Purpose |
+|-----------|----------|
+| **ARP (Address Resolution Protocol)** | Resolves IP addresses to MAC addresses before communication begins. |
+| **ICMP (Internet Control Message Protocol)** | Used for connectivity testing through ping commands. |
+| **IPv6 NDP (Neighbor Discovery Protocol)** | Handles IPv6 address resolution and neighbor verification. |
+
+---
+
+## 📷 Topology Diagram
+
+<p align="center">
+  <img src="screenshots/star_topology.png" alt="Star Topology" width="700">
+</p>
+
+---
+
+### 🧠 Simulation Process
+
+1. **Setup**  
+   - Six PCs were connected to Switch0 using Copper Straight-Through cables.
+   - Each PC was manually assigned IPv4 and IPv6 addresses.
+
+2. **Testing with Simulation Mode**  
+   - **ARP Requests** and **ICMP Echo Requests** were used to verify communication between all nodes.
+   - The switch intelligently forwarded frames only to the destination port, minimizing broadcast traffic.
+
+3. **Connectivity Results**  
+   - All PCs could successfully communicate with one another.  
+   - Both IPv4 and IPv6 protocols operated flawlessly.
+     
+---
+
+## 🧪 Connectivity Test Results
+
+| Source | Destination | Protocol | Result |
+|---------|--------------|-----------|--------|
+| PC0 | PC1 | ARP + ICMP  | ✅ Successful |
+| PC0 | PC2 | NDP + ICMP  | ✅ Successful |
+| PC1 | PC3 | ARP + ICMP  | ✅ Successful |
+| PC2 | PC4 | ARP + ICMP  | ✅ Successful |
+| PC3 | PC5 | NDP + ICMP  | ✅ Successful |
+| PC4 | PC0 | NDP + ICMP  | ✅ Successful |
+
+---
+
+### 🔒 Security and Limitations
+
+| Aspect | Description |
+|--------|--------------|
+| **Security** | Fair - since all devices communicate through a central switch, traffic can be better managed and filtered.|
+| **Limitation** | The central switch is a single point of failure. |
+| **Reliability** | High - one device failure does not affect others. |
+| **Scalability** | Excellent - new devices can be added easily by connecting them to the central switch without disrupting the network. |
+
+
+---
+
+## 💭 Reflection
+
+The **Star topology** was **easy to set up and troubleshoot**.  
+A failure in one cable only affects one device, but if the **central switch** fails, the entire network stops.  
+This makes it ideal for **small to medium-sized LANs** where simplicity and cost-efficiency matter.
+
+---
+
+### 📁 Files Included
+| File | Description |
+|------|--------------|
+| `star_topology.pkt` | Cisco Packet Tracer simulation file |
+| `screenshots/star_topology.png` | Screenshot of the topology |
+
+---
 
