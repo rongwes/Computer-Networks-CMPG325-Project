@@ -3,7 +3,7 @@
 **North West University (NWU)**  
 **Department of Computer Science**  
 **Student Name:** *Morongwe Molaba*
-**Student Number:** 36544035
+**Student Number:** *36544035*
 **Module:** CMPG 325 - Computer Networks  
 **Project:** Network Topologies Design & Simulation using Cisco Packet Tracer  
 **Submission Deadline:** 13 October 2025 @ 23:55  
@@ -123,9 +123,9 @@ All devices belong to the same IPv4 and IPv6 subnet, allowing direct communicati
 
 ### 🧩 Topology Design
 
-- 6 end devices (PC0–PC5)
-- 1 Hub (Hub0) — acts as the shared medium
-- 6 Copper Straight-Through cables (each connecting a PC to Hub0)
+- 6 end devices (PC0 - PC5)
+- 1 Hub (Hub0) - acts as the shared medium
+- 6 Copper Straight Through cables (each connecting a PC to Hub0)
 - No router or switch used (single network segment)
 
 📷 **Topology Diagram:**
@@ -172,6 +172,9 @@ All devices belong to the same IPv4 and IPv6 subnet, allowing direct communicati
 | **Security** | None implemented — all devices share the same collision and broadcast domain. |
 | **Limitation** | High possibility of collisions and degraded performance as more devices are added. |
 | **Reliability** | If the hub fails, the entire network goes down (single point of failure). |
+| **Scalability** | Poor - adding more devices increases traffic and collision rates, making it unsuitable for large networks. |
+
+
 
 ---
 
@@ -245,7 +248,7 @@ Each switch was configured with:
 - **5 PCs**
 - **5 Switches** (fully interconnected)
 - **10 Copper Crossover cables** for switch to switch connections
-- **6 Copper Straight-Through cables** for switch to PC connections
+- **6 Copper Straight Through cables** for switch to PC connections
 
 ---
 
@@ -280,12 +283,12 @@ Each switch was configured with:
 
 | Source | Destination | Protocol | Result |
 |---------|--------------|-----------|--------|
-| PC0 | PC1 | ARP + ICMP  | ✅ Successful |
-| PC0 | PC2 | NDP + ICMP  | ✅ Successful |
-| PC1 | PC3 | ARP + ICMP  | ✅ Successful |
-| PC2 | PC4 | ARP + ICMP  | ✅ Successful |
-| PC3 | PC5 | NDP + ICMP  | ✅ Successful |
-| PC4 | PC0 | NDP + ICMP  | ✅ Successful |
+| PC0 | PC1 | ICMP (Ping)    | ✅ Successful |
+| PC0 | PC2 | ICMP (Ping)    | ✅ Successful |
+| PC1 | PC3 | ICMP (Ping)    | ✅ Successful |
+| PC2 | PC4 | ICMPv6 (Ping)  | ✅ Successful |
+| PC3 | PC4 | ICMPv6 (Ping)  | ✅ Successful |
+| PC4 | PC0 | ICMPv6 (Ping)  | ✅ Successful |
 
 ---
 
@@ -361,6 +364,14 @@ Each switch was configured with:
 
 ---
 
+## 🧩 Topology Design
+
+- **6 PCs**
+- **1 Switch**
+- **6 Copper Straight Through cables** for switch to PC connections
+
+---
+
 ## 📷 Topology Diagram
 
 <p align="center">
@@ -389,12 +400,12 @@ Each switch was configured with:
 
 | Source | Destination | Protocol | Result |
 |---------|--------------|-----------|--------|
-| PC0 | PC1 | ARP + ICMP  | ✅ Successful |
-| PC0 | PC2 | NDP + ICMP  | ✅ Successful |
-| PC1 | PC3 | ARP + ICMP  | ✅ Successful |
-| PC2 | PC4 | ARP + ICMP  | ✅ Successful |
-| PC3 | PC5 | NDP + ICMP  | ✅ Successful |
-| PC4 | PC0 | NDP + ICMP  | ✅ Successful |
+| PC0 | PC1 | ICMPv6 (Ping)  | ✅ Successful |
+| PC0 | PC2 | ICMPv6 (Ping)  | ✅ Successful |
+| PC1 | PC3 | ICMPv6 (Ping)  | ✅ Successful |
+| PC2 | PC4 | ICMP (Ping)    | ✅ Successful |
+| PC3 | PC5 | ICMP (Ping)    | ✅ Successful |
+| PC4 | PC0 | ICMP (Ping)    | ✅ Successful |
 
 ---
 
@@ -406,7 +417,6 @@ Each switch was configured with:
 | **Limitation** | The central switch is a single point of failure. |
 | **Reliability** | High - one device failure does not affect others. |
 | **Scalability** | Excellent - new devices can be added easily by connecting them to the central switch without disrupting the network. |
-
 
 ---
 
@@ -426,3 +436,124 @@ This makes it ideal for **small to medium-sized LANs** where simplicity and cost
 
 ---
 
+# 🔁 Ring Topology
+
+## 📘 Overview
+The **Ring topology** connects **6 switches** in a closed loop, each switch linked to one PC.  
+Data travels in one direction around the ring until it reaches its destination, ensuring **predictable network paths**.
+
+---
+
+## ⚙️ Network Configuration
+
+| **Device** | **IPv4 Address** | **IPv6 Address** | **Default Gateway** |
+|-------------|------------------|------------------|---------------------|
+| PC0 | 192.168.1.1 | FD00::1/64 | N/A |
+| PC1 | 192.168.1.2 | FD00::2/64 | N/A |
+| PC2 | 192.168.1.3 | FD00::3/64 | N/A |
+| PC3 | 192.168.1.4 | FD00::4/64 | N/A |
+| PC4 | 192.168.1.5 | FD00::5/64 | N/A |
+| PC5 | 192.168.1.6 | FD00::6/64 | N/A |
+
+---
+
+## 🔒 Switch Security Configuration
+
+Each switch was configured with:
+
+- **User mode password**
+- **Privileged EXEC mode password**
+- **VTY password**
+- **Password encryption** enabled
+- **MOTD banner:** “No unauthorized access is allowed”
+- **Unused interfaces (Fa0/4–24)** shut down
+- **Configuration saved** to NVRAM
+
+---
+
+### 🌐 Protocols Used
+
+| Protocol | Purpose |
+|-----------|----------|
+| **ARP (Address Resolution Protocol)** | Resolves IP addresses to MAC addresses before communication begins. |
+| **ICMP (Internet Control Message Protocol)** | Used for connectivity testing through ping commands. |
+| **IPv6 NDP (Neighbor Discovery Protocol)** | Handles IPv6 address resolution and neighbor verification. |
+
+---
+
+## 🧩 Topology Design
+
+- **6 PCs**
+- **6 Switches**
+- **6 Copper Crossover cables** for switch to switch connections
+- **6 Copper Straight Through cables** for switch to PC connections
+
+---
+
+## 📷 Topology Diagram
+
+<p align="center">
+  <img src="screenshots/ring_topology.png" alt="Ring Topology" width="700">
+</p>
+
+---
+
+### 🧠 Simulation Process
+
+1. **Setup**  
+   - Six switches were connected in a closed loop using Copper Crossover cables.
+   - Each PC was connected to a switch using Copper Straight-Through cables.
+   - Each PC was assigned IPv4 and IPv6 addresses within the same subnet.
+
+2. **Testing with Simulation Mode**  
+   - Data frames traveled in one direction around the ring until they reached the destination.
+   - ARP resolved MAC addresses and ICMP Ping verified reachability.
+   - A link failure test showed that breaking one connection disrupted the ring.
+
+3. **Connectivity Results**  
+   - All PCs successfully exchanged packets when the ring was complete.
+   - IPv4 and IPv6 both confirmed functional end-to-end communication.
+     
+---
+
+## 🧪 Connectivity Test Results
+
+| Source | Destination | Protocol | Result |
+|---------|--------------|-----------|--------|
+| PC0 | PC1 | ICMPv6 (Ping)  | ✅ Successful |
+| PC0 | PC2 | ICMPv6 (Ping)  | ✅ Successful |
+| PC1 | PC3 | ICMPv6 (Ping)  | ✅ Successful |
+| PC2 | PC4 | ICMP (Ping)    | ✅ Successful |
+| PC3 | PC5 | ICMP (Ping)    | ✅ Successful |
+| PC4 | PC0 | ICMP (Ping)    | ✅ Successful |
+
+All tests passed, confirming **bidirectional communication**.
+
+---
+
+### 🔒 Security and Limitations
+
+| Aspect | Description |
+|--------|--------------|
+| **Security** | Moderate - devices communicate through neighboring switches, reducing unauthorized access. |
+| **Limitation** | A single cable or switch failure can break the communication loop and disrupt the entire network. |
+| **Reliability** | Fair - the topology depends heavily on each link in the ring. Adding or removing devices requires temporary network downtime. |
+| **Scalability** | Limited - expansion requires breaking the ring and reconfiguring the connections, making it less flexible for large networks. |
+
+---
+
+## 💭 Reflection
+
+The **Ring topology** demonstrated how data flows **sequentially** from one switch to the next.  
+It offers **deterministic communication**, but a **single link failure** can disrupt the entire loop.  
+Modern networks mitigate this by using **dual rings** or **redundant paths**.
+
+---
+
+### 📁 Files Included
+| File | Description |
+|------|--------------|
+| `ring_topology.pkt` | Cisco Packet Tracer simulation file |
+| `screenshots/ring_topology.png` | Screenshot of the topology |
+
+---
