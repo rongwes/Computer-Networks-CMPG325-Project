@@ -13,7 +13,7 @@
 ## 🧠 Project Overview
 
 This project demonstrates the design, simulation and documentation of various **computer network topologies** using **Cisco Packet Tracer**.  
-It explores how different network structures operate, how devices communicate and how protocols like **ARP**, **ICMP**, and **IPv6 NDP** are utilized for data exchange.
+It explores how different network structures operate, how devices communicate and how protocols like **ARP**, **ICMP** and **IPv6 NDP** are utilized for data exchange.
 
 The project is divided into three main parts:
 1. **Network Topologies Design & Simulation** — (Bus, Mesh, Star, Ring, Extended Star and a Hybrid Topology)  
@@ -90,9 +90,11 @@ Jump directly to a topology section:
 ## 🖧 Bus Topology
 
 ### 📘 Overview
-The **Bus topology** was simulated in **Cisco Packet Tracer** using a single **Hub (Hub0)** that acts as the shared communication backbone.  
-All six computers (PC0–PC5) are connected directly to the hub using **Copper Straight-Through cables**, representing a single broadcast domain.  
-This setup replicates how early Ethernet networks using coaxial cables operated, where all nodes shared a common communication medium.
+The **Bus topology** was simulated in **Cisco Packet Tracer** using a linear arrangement of **five switches** (Switch0–Switch4), each connected to a single **PC** (PC0–PC4). These switches were interconnected using **Copper Crossover cables**, forming a shared communication backbone that mimics the behavior of a traditional bus topology.
+
+This setup replicates how early Ethernet networks operated over coaxial cable, where all nodes shared a common transmission medium. While switches introduce some segmentation, the linear chaining preserves the conceptual essence of a bus topology.
+
+
 
 ---
 
@@ -105,7 +107,6 @@ This setup replicates how early Ethernet networks using coaxial cables operated,
 | PC2 | 192.168.1.3 | 255.255.255.0 | 2001:db8:1::3/64 | N/A |
 | PC3 | 192.168.1.4 | 255.255.255.0 | 2001:db8:1::4/64 | N/A |
 | PC4 | 192.168.1.5 | 255.255.255.0 | 2001:db8:1::5/64 | N/A |
-| PC5 | 192.168.1.6 | 255.255.255.0 | 2001:db8:1::6/64 | N/A |
 
 All devices belong to the same IPv4 and IPv6 subnet, allowing direct communication without the need for a router.
 
@@ -123,10 +124,10 @@ All devices belong to the same IPv4 and IPv6 subnet, allowing direct communicati
 
 ### 🧩 Topology Design
 
-- 6 end devices (PC0 - PC5)
-- 1 Hub (Hub0) - acts as the shared medium
-- 6 Copper Straight Through cables (each connecting a PC to Hub0)
-- No router or switch used (single network segment)
+- 5 PCs (PC0 - PC5)
+- 5 switches - acts as the shared medium
+- 4 Copper Crossover cables (interconnecting switches)
+- 4 Copper Straight Through cables (each connecting a PC to switch)
 
 📷 **Topology Diagram:**
 
@@ -139,7 +140,8 @@ All devices belong to the same IPv4 and IPv6 subnet, allowing direct communicati
 ### 🧠 Simulation Process
 
 1. **Setup**  
-   - All PCs were connected to **Hub0** using Copper Straight-Through cables.
+   - Each PC was connected to its respective switch using **Copper Straight-Through cables**.
+   - Switches were daisy-chained in a linear fashion to simulate a bus-like backbone.  
    - Each PC was manually assigned IPv4 and IPv6 addresses.
 
 2. **Testing with Simulation Mode**  
@@ -158,10 +160,10 @@ All devices belong to the same IPv4 and IPv6 subnet, allowing direct communicati
 | Source | Destination | Protocol | Result |
 |---------|--------------|-----------|--------|
 | PC0 | PC3 | ICMP (Ping) | ✅ Successful |
-| PC1 | PC5 | ICMP (Ping) | ✅ Successful |
+| PC1 | PC4 | ICMP (Ping) | ✅ Successful |
 | PC2 | PC4 | ICMP (Ping) | ✅ Successful |
 | PC0 | PC1 | IPv6 Ping | ✅ Successful |
-| PC3 | PC5 | IPv6 Ping | ✅ Successful |
+| PC3 | PC4 | IPv6 Ping | ✅ Successful |
 
 ---
 
@@ -169,10 +171,10 @@ All devices belong to the same IPv4 and IPv6 subnet, allowing direct communicati
 
 | Aspect | Description |
 |--------|--------------|
-| **Security** | None implemented — all devices share the same collision and broadcast domain. |
-| **Limitation** | High possibility of collisions and degraded performance as more devices are added. |
-| **Reliability** | If the hub fails, the entire network goes down (single point of failure). |
-| **Scalability** | Poor - adding more devices increases traffic and collision rates, making it unsuitable for large networks. |
+| **Security** | No segmentation - all devices operate within the same broadcast domain. |
+| **Limitation** | Increased traffic and potential broadcast storms as more devices are added. |
+| **Reliability** | Failure of a central switch disrupts downstream communication. |
+| **Scalability** | Limited - linear chaining is inefficient for large or high-performance networks. |
 
 
 
@@ -180,10 +182,9 @@ All devices belong to the same IPv4 and IPv6 subnet, allowing direct communicati
 
 ### 💭 Reflection
 
-This Bus topology demonstrates how early Ethernet networks operated using a single shared communication backbone.  
-Although cost-effective and simple to configure, this design is inefficient for modern networks due to data collisions, limited scalability, and lack of fault tolerance.  
+This simulation illustrates the conceptual structure of a **Bus topology** using modern switching hardware. While switches offer better performance than hubs, the linear chaining still exposes limitations in scalability, fault tolerance and broadcast control.
 
-Modern networks use **Switches (Star Topology)** or **Routers (Hybrid)** to improve performance and segmentation.
+For modern networks, **Star** and **Hybrid topologies** using routers and managed switches are preferred, offering improved segmentation, reliability and scalability.
 
 ---
 
