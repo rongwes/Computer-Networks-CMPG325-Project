@@ -810,3 +810,128 @@ The design supports **departmental isolation**, **scalability** and **security**
 |------|-------------|
 | `hybrid_topology.pkt` | Cisco Packet Tracer simulation file |
 | `screenshots/hybrid_topology.png` | Screenshot of the topology |
+
+---
+
+# 📡 Basic Wireless Network Topology
+
+## 📘 Overview
+This **Basic Wireless Network** was simulated in **Cisco Packet Tracer** to demonstrate how traditional computing devices and IoT components can coexist on a unified wireless infrastructure.  
+All devices connect wirelessly to a central **Access Point**, which is linked to a **DHCP Server** for dynamic IP assignment.  
+The topology reflects a typical smart office or home setup with centralized control and seamless device integration.
+
+---
+
+## ⚙️ Network Configuration
+
+| **Device**     | **Connection Type** | **IPv4 Address** | **IPv6 Address** | **Default Gateway** |
+|----------------|---------------------|------------------|------------------|---------------------|
+| Server0        | Wireless             | DHCP             | FD01::10/64      | 192.168.1.1         |
+| PC0            | Wireless             | DHCP             | FD01::20/64      | 192.168.1.1         |
+| Laptop0        | Wireless             | DHCP             | FD01::30/64      | 192.168.1.1         |
+| Laptop1        | Wireless             | DHCP             | FD01::31/64      | 192.168.1.1         |
+| Laptop2        | Wireless             | DHCP             | FD01::32/64      | 192.168.1.1         |
+| Smartphone0    | Wireless             | DHCP             | FD01::40/64      | 192.168.1.1         |
+| Humidifier     | Wireless (IoT)       | DHCP             | FD01::50/64      | 192.168.1.1         |
+| Light          | Wireless (IoT)       | DHCP             | FD01::51/64      | 192.168.1.1         |
+| Fan            | Wireless (IoT)       | DHCP             | FD01::52/64      | 192.168.1.1         |
+
+> **Note:** All IPv4 addresses were assigned dynamically via DHCP from the server at `192.168.1.1`.  
+> IPv6 addresses were manually assigned, but no IPv6 default gateway was configured due to lack of unicast-routing support.  
+> The organization is currently in the process of upgrading to full IPv6 routing capability.
+
+---
+
+## 🔒 Access Point Security Configuration
+
+- **SSID** configured with WPA2-PSK encryption
+- **Passphrase** set for secure wireless access
+
+---
+
+### 🌐 Protocols Used
+
+| Protocol | Purpose |
+|---------|---------|
+| **DHCP (Dynamic Host Configuration Protocol)** | Automatically assigns IPv4 addresses to all devices. |
+| **ARP (Address Resolution Protocol)** | Resolves IPv4 addresses to MAC addresses before communication begins. |
+| **ICMP (Internet Control Message Protocol)** | Used for connectivity testing through ping commands. |
+
+---
+
+## 🧩 Topology Design
+
+- **1 Access Point**
+- **1 DHCP Server**
+- **1 Desktop PC**
+- **3 Laptops**
+- **1 Smartphone**
+- **3 IoT Devices** (Fan, Light, Humidifier)
+- **All devices connected wirelessly**
+- **DHCP Server connected to Access Point**
+
+---
+
+## 📷 Topology Diagram
+
+<p align="center">
+  <img src="screenshots/basic_wireless_topology.png" alt="Basic Wireless Topology" width="700">
+</p>
+
+---
+
+### 🧠 Simulation Process
+
+1. **Setup**  
+   - Access Point configured with WPA2-PSK and SSID.  
+   - DHCP Server set to assign IPs in the `192.168.1.0/24` range.  
+   - All devices configured to connect wirelessly using correct SSID and passphrase.  
+   - IPv6 addresses manually assigned.
+
+2. **Testing with Simulation Mode**  
+   - DHCP packets (Discover → Offer → Request → ACK) observed for all devices.  
+   - ARP verified MAC resolution.  
+   - ICMP used to test connectivity between devices.
+
+3. **Connectivity Results**  
+   - All devices successfully received IP addresses via DHCP.  
+   - Ping tests confirmed IPv4 communication across the network.
+
+---
+
+### 🧪 Connectivity Test Results
+
+| Source       | Destination | Protocol      | Result         |
+|--------------|-------------|---------------|----------------|
+| Laptop0      | Server0     | ICMP (Ping)   | ✅ Successful  |
+| Smartphone0  | PC0         | ICMP (Ping)   | ✅ Successful  |
+| Fan          | Light       | ICMP (Ping) | ✅ Successful  |
+| Humidifier   | Laptop2     | ICMP (Ping)   | ✅ Successful  |
+
+---
+
+### 🔒 Security and Limitations
+
+| Aspect       | Description |
+|--------------|-------------|
+| **Security** | WPA2-PSK encryption secures wireless access; switch security prevents unauthorized configuration. |
+| **Limitation** | No IPv6 routing - limits full dual-stack functionality. |
+| **Reliability** | Moderate - wireless networks are prone to interference and signal degradation. |
+| **Scalability** | Good = easy to add more wireless devices, but performance may degrade with high traffic. |
+
+---
+
+## 💭 Reflection
+
+This wireless topology demonstrates how a small office or smart home can integrate traditional and IoT devices under a single access point.  
+Using DHCP simplifies IP management, while manual IPv6 configuration prepares the network for future upgrades.  
+Security and scalability are balanced for basic deployment scenarios.
+
+---
+
+### 📁 Files Included
+
+| File | Description |
+|------|-------------|
+| `basic_wireless_topology.pkt` | Cisco Packet Tracer simulation file |
+| `screenshots/basic_wireless_topology.png` | Screenshot of the topology |
