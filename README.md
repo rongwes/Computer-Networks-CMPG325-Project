@@ -685,7 +685,7 @@ It’s highly practical for **real-world organizations** and **campus networks**
 
 ---
 
-# 🌐 Hybrid VLAN-Based Topology
+## ⚡ Hybrid Topology
 
 ## 📘 Overview
 The **Hybrid topology** integrates multiple VLANs across managed switches to simulate a segmented enterprise network.  
@@ -821,7 +821,7 @@ The design supports **departmental isolation**, **scalability** and **security**
 
 ---
 
-# 📡 Basic Wireless Network Topology
+## 📡 Basic Wireless Network
 
 ## 📘 Overview
 This **Basic Wireless Network** was simulated in **Cisco Packet Tracer** to demonstrate how traditional computing devices and IoT components can coexist on a unified wireless infrastructure.  
@@ -942,4 +942,4 @@ Security and scalability are balanced for basic deployment scenarios.
 | File | Description |
 |------|-------------|
 | `basic_wireless_network.pkt` | Cisco Packet Tracer simulation file |
-| `screenshots/basic_wireless_networky.png` | Screenshot of the topology |
+| `screenshots/basic_wireless_network.png` | Screenshot of the topology |
