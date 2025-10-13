@@ -681,3 +681,132 @@ It’s highly practical for **real-world organizations** and **campus networks**
 | `screenshots/extended_star_topology.png` | Screenshot of the topology |
 
 ---
+
+# 🌐 Hybrid VLAN-Based Topology
+
+## 📘 Overview
+The **Hybrid topology** integrates multiple VLANs across managed switches to simulate a segmented enterprise network.  
+It includes **four VLANs** serving different departments - **Servers, Development, Office and Workstations** — with a mix of **manual and DHCP-based IP assignment**.  
+This design supports **logical separation**, **controlled broadcast domains** and **scalable IPv4/IPv6 deployment**.
+
+---
+
+## ⚙️ Network Configuration
+
+| **Device**   | **VLAN** | **IPv4 Address** | **IPv6 Address** | **Default Gateway** |
+|--------------|----------|------------------|------------------|---------------------|
+| Server0      | VLAN 1   | 192.168.1.10     | FD01::10/64      | 192.168.1.1         |
+| DevPC0       | VLAN 2   | DHCP             | FD02::20/64      | 192.168.2.1         |
+| DevPC1       | VLAN 2   | DHCP             | FD02::21/64      | 192.168.2.1         |
+| OfficePC0    | VLAN 3   | DHCP             | FD03::30/64      | 192.168.3.1         |
+| OfficePC1    | VLAN 3   | DHCP             | FD03::31/64      | 192.168.3.1         |
+| Printer0     | VLAN 3   | 192.168.3.50     | FD03::50/64      | 192.168.3.1         |
+| WorkPC0      | VLAN 4   | 192.168.4.10     | FD04::10/64      | 192.168.4.1         |
+| WorkPC1      | VLAN 4   | 192.168.4.11     | FD04::11/64      | 192.168.4.1         |
+
+> **Note:** IPv6 addresses were manually assigned across all VLANs.  
+> No IPv6 default gateways were configured due to lack of unicast-routing support.  
+> The company is currently in the process of upgrading to full IPv6 capability.
+
+---
+
+## 🔒 Switch Security Configuration
+
+Each switch was configured with:
+
+- **User mode password**
+- **Privileged EXEC mode password**
+- **VTY password**
+- **Password encryption** enabled
+- **MOTD banner:** “No unauthorized access is allowed”
+- **Unused interfaces shut down
+- **Configuration saved** to NVRAM
+
+---
+
+### 🌐 Protocols Used
+
+| Protocol | Purpose |
+|---------|---------|
+| **ARP (Address Resolution Protocol)** | Resolves IPv4 addresses to MAC addresses before communication begins. |
+| **ICMP (Internet Control Message Protocol)** | Used for connectivity testing through ping commands. |
+| **IPv6 NDP (Neighbor Discovery Protocol)** | Handles IPv6 address resolution and neighbor verification. |
+
+---
+
+## 🧩 Topology Design
+
+- **4 VLANs** (Servers, Dev, Office, Workstations)
+- **Multiple managed switches**
+- **DHCP Server** servicing VLAN 2 and VLAN 3
+- **Manual IP assignment** for VLAN 1 and VLAN 4
+- **Copper Straight-Through cables** for connecting PCs to switches
+- **Copper Crossover cables** for interconnecting switches
+- **Trunk links** between switches for VLAN propagation
+
+---
+
+## 📷 Topology Diagram
+
+<p align="center">
+  <img src="screenshots/hybrid_topology.png" alt="Hybrid VLAN Topology" width="700">
+</p>
+
+---
+
+### 🧠 Simulation Process
+
+1. **Setup**  
+   - VLANs were created and assigned to respective switch ports.  
+   - DHCP server configured to serve VLAN 2 and VLAN 3.  
+   - IPv4 and IPv6 addresses assigned manually where required.  
+   - Trunk ports enabled between switches to carry multiple VLANs.
+
+2. **Testing with Simulation Mode**  
+   - ARP and NDP verified MAC resolution across VLANs.  
+   - ICMP and ICMPv6 used to test connectivity between devices.  
+   - DHCP Discover → Offer → Request → ACK observed for VLAN 2 and 3.
+
+3. **Connectivity Results**  
+   - Devices within each VLAN communicated successfully.  
+   - Cross-VLAN routing confirmed via default gateways.  
+   - IPv6 communication verified within VLANs.
+
+---
+
+### 🧪 Connectivity Test Results
+
+| Source     | Destination | Protocol      | Result         |
+|------------|-------------|---------------|----------------|
+| DevPC0     | DevPC1      | ICMP (Ping)   | ✅ Successful  |
+| OfficePC0  | Printer0    | ICMP (Ping)   | ✅ Successful  |
+| WorkPC0    | Server0     | ICMP (Ping)   | ✅ Successful  |
+| DevPC1     | OfficePC1   | ICMPv6 (Ping) | ✅ Successful  |
+
+---
+
+### 🔒 Security and Limitations
+
+| Aspect       | Description |
+|--------------|-------------|
+| **Security** | VLANs isolate traffic between departments; switch security hardening prevents unauthorized access. |
+| **Limitation** | IPv6 routing not implemented - limits full dual-stack functionality. |
+| **Reliability** | High - VLAN segmentation and switch redundancy improve fault tolerance. |
+| **Scalability** | Excellent - easy to add new VLANs or devices without disrupting existing structure. |
+
+---
+
+## 💭 Reflection
+
+This hybrid topology demonstrates **real-world enterprise segmentation** using VLANs and DHCP.  
+It balances **manual control** and **automated IP assignment**, while preparing for **future IPv6 integration**.  
+The design supports **departmental isolation**, **scalability** and **security**, making it ideal for growing organizations.
+
+---
+
+### 📁 Files Included
+
+| File | Description |
+|------|-------------|
+| `hybrid_topology.pkt` | Cisco Packet Tracer simulation file |
+| `screenshots/hybrid_topology.png` | Screenshot of the topology |
