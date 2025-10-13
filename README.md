@@ -32,6 +32,7 @@ The project is divided into three main parts:
 | 4 | [Ring Topology](#-ring-topology) | Devices form a closed loop for equal data access. | `ring_topology.pkt` |
 | 5 | [Extended Star Topology](#-extended-star-topology) | Multiple switches extend the star structure for scalability. | `extended_star_topology.pkt` |
 | 6 | [Hybrid Topology](#-hybrid-topology) | Combines features of other topologies, with VLAN segmentation and IPv6. | `hybrid_topology.pkt` |
+| 7 | [Basic Wireless Network](#-basic-wireless-network) | Connects devices wirelessly using access point. | `basic_wireless_network.pkt` |
 
 ---
 
@@ -58,7 +59,8 @@ The project is divided into three main parts:
 │ ├── 🧩 star_topology.pkt 
 │ ├── 🧩 ring_topology.pkt
 │ ├── 🧩 extended_star_topology.pkt
-│ └── 🧩 hybrid_topology.pkt
+│ ├── 🧩 hybrid_topology.pkt
+│ └── 🧩 basic_wireless_network.pkt
 │
 ├── 🖼️ screenshots/
 │ ├── 🖼️ bus_topology.png
@@ -66,7 +68,8 @@ The project is divided into three main parts:
 │ ├── 🖼️ star_topology.png 
 │ ├── 🖼️ ring_topology.png
 │ ├── 🖼️ extended_star_topology.png
-│ └── 🖼️ hybrid_topology.png
+│ ├── 🖼️ hybrid_topology.png
+│ └── 🖼️ basic_wireless_network.png
 │
 └── 📄 README.md
 ```
@@ -82,8 +85,8 @@ Jump directly to a topology section:
 - [🔁 Ring Topology](#-ring-topology)
 - [🌟 Extended Star Topology](#-extended-star-topology)
 - [⚡ Hybrid Topology](#-hybrid-topology)
+- [📡 Basic Wireless Network](#-basic-wireless-network)
 - [📹 Video Demonstration](#-video-demonstration)
-- [📖 Reflection](#-reflection)
 
 ---
 
@@ -693,16 +696,21 @@ This design supports **logical separation**, **controlled broadcast domains** an
 
 ## ⚙️ Network Configuration
 
-| **Device**   | **VLAN** | **IPv4 Address** | **IPv6 Address** | **Default Gateway** |
-|--------------|----------|------------------|------------------|---------------------|
-| Server0      | VLAN 1   | 192.168.1.10     | FD01::10/64      | 192.168.1.1         |
-| DevPC0       | VLAN 2   | DHCP             | FD02::20/64      | 192.168.2.1         |
-| DevPC1       | VLAN 2   | DHCP             | FD02::21/64      | 192.168.2.1         |
-| OfficePC0    | VLAN 3   | DHCP             | FD03::30/64      | 192.168.3.1         |
-| OfficePC1    | VLAN 3   | DHCP             | FD03::31/64      | 192.168.3.1         |
-| Printer0     | VLAN 3   | 192.168.3.50     | FD03::50/64      | 192.168.3.1         |
-| WorkPC0      | VLAN 4   | 192.168.4.10     | FD04::10/64      | 192.168.4.1         |
-| WorkPC1      | VLAN 4   | 192.168.4.11     | FD04::11/64      | 192.168.4.1         |
+| **Device**   | **VLAN** | **IPv4 Address** | **IPv6 Address**       | **Default Gateway** |
+|--------------|----------|------------------|------------------------|---------------------|
+| HTTP         | VLAN 1   | 192.168.1.1/24   | 2001:DB8:1::12/64      | 192.168.1.1         |
+| DNS          | VLAN 1   | 192.168.1.3/24   | 2001:DB8:1::53/64      | 192.168.1.1         |
+| DHCP         | VLAN 1   | 192.168.1.2/24   | 2001:DB8:1::45/64      | 192.168.1.1         |
+| DevPC10      | VLAN 2   | DHCP             | 2001:DB8:2::1/64       | 192.168.2.1         |
+| DevPC11      | VLAN 2   | DHCP             | 2001:DB8:2::2/64       | 192.168.2.1         |
+| DevPC11      | VLAN 2   | DHCP             | 2001:DB8:2::3/64       | 192.168.2.1         |
+| OfficePC4    | VLAN 3   | DHCP             | 2001:DB8:3::1/64       | 192.168.3.1         |
+| OfficePC5    | VLAN 3   | DHCP             | 2001:DB8:3::2/64       | 192.168.3.1         |
+| OfficePC6    | VLAN 3   | DHCP             | 2001:DB8:3::3/64       | 192.168.3.1         |
+| Printer0     | VLAN 3   | 192.168.3.2      | 2001:DB8:3::/64        | 192.168.3.1         |
+| WorkPC7      | VLAN 4   | 192.168.4.3      | 2001:DB8:4::1/64       | 192.168.4.1         |
+| WorkPC8      | VLAN 4   | 192.168.4.4      | 2001:DB8:4::2/64       | 192.168.4.1         |
+| WorkPC9      | VLAN 4   | 192.168.4.5      | 2001:DB8:4::3/64       | 192.168.4.1         |
 
 > **Note:** IPv6 addresses were manually assigned across all VLANs.  
 > No IPv6 default gateways were configured due to lack of unicast-routing support.  
@@ -749,7 +757,7 @@ Each switch was configured with:
 ## 📷 Topology Diagram
 
 <p align="center">
-  <img src="screenshots/hybrid_topology.png" alt="Hybrid VLAN Topology" width="700">
+  <img src="screenshots/hybrid_topology.png" alt="Hybrid Topology" width="700">
 </p>
 
 ---
@@ -778,10 +786,10 @@ Each switch was configured with:
 
 | Source     | Destination | Protocol      | Result         |
 |------------|-------------|---------------|----------------|
-| DevPC0     | DevPC1      | ICMP (Ping)   | ✅ Successful  |
-| OfficePC0  | Printer0    | ICMP (Ping)   | ✅ Successful  |
-| WorkPC0    | Server0     | ICMP (Ping)   | ✅ Successful  |
-| DevPC1     | OfficePC1   | ICMPv6 (Ping) | ✅ Successful  |
+| DevPC10    | DevPC11     | ICMP (Ping)   | ✅ Successful  |
+| OfficePC4  | Printer0    | ICMP (Ping)   | ✅ Successful  |
+| WorkPC7    | DNS         | ICMP (Ping)   | ✅ Successful  |
+| DevPC10    | OfficePC4   | ICMPv6 (Ping) | ✅ Successful  |
 
 ---
 
@@ -824,17 +832,17 @@ The topology reflects a typical smart office or home setup with centralized cont
 
 ## ⚙️ Network Configuration
 
-| **Device**     | **Connection Type** | **IPv4 Address** | **IPv6 Address** | **Default Gateway** |
-|----------------|---------------------|------------------|------------------|---------------------|
-| Server0        | Wireless             | DHCP             | FD01::10/64      | 192.168.1.1         |
-| PC0            | Wireless             | DHCP             | FD01::20/64      | 192.168.1.1         |
-| Laptop0        | Wireless             | DHCP             | FD01::30/64      | 192.168.1.1         |
-| Laptop1        | Wireless             | DHCP             | FD01::31/64      | 192.168.1.1         |
-| Laptop2        | Wireless             | DHCP             | FD01::32/64      | 192.168.1.1         |
-| Smartphone0    | Wireless             | DHCP             | FD01::40/64      | 192.168.1.1         |
-| Humidifier     | Wireless (IoT)       | DHCP             | FD01::50/64      | 192.168.1.1         |
-| Light          | Wireless (IoT)       | DHCP             | FD01::51/64      | 192.168.1.1         |
-| Fan            | Wireless (IoT)       | DHCP             | FD01::52/64      | 192.168.1.1         |
+| **Device**     | **Connection Type** | **IPv4 Address** | **Default Gateway** |
+|----------------|---------------------|------------------|---------------------|
+| Server0        | Wireless             | DHCP             | 192.168.1.1         |
+| PC0            | Wireless             | DHCP             | 192.168.1.1         |
+| Laptop0        | Wireless             | DHCP             | 192.168.1.1         |
+| Laptop1        | Wireless             | DHCP             | 192.168.1.1         |
+| Laptop2        | Wireless             | DHCP             | 192.168.1.1         |
+| Smartphone0    | Wireless             | DHCP             | 192.168.1.1         |
+| Humidifier     | Wireless (IoT)       | DHCP             | 192.168.1.1         |
+| Light          | Wireless (IoT)       | DHCP             | 192.168.1.1         |
+| Fan            | Wireless (IoT)       | DHCP             | 192.168.1.1         |
 
 > **Note:** All IPv4 addresses were assigned dynamically via DHCP from the server at `192.168.1.1`.  
 > IPv6 addresses were manually assigned, but no IPv6 default gateway was configured due to lack of unicast-routing support.  
@@ -875,7 +883,7 @@ The topology reflects a typical smart office or home setup with centralized cont
 ## 📷 Topology Diagram
 
 <p align="center">
-  <img src="screenshots/basic_wireless_topology.png" alt="Basic Wireless Topology" width="700">
+  <img src="screenshots/basic_wireless_network.png" alt="Basic Wireless Network" width="700">
 </p>
 
 ---
@@ -933,5 +941,5 @@ Security and scalability are balanced for basic deployment scenarios.
 
 | File | Description |
 |------|-------------|
-| `basic_wireless_topology.pkt` | Cisco Packet Tracer simulation file |
-| `screenshots/basic_wireless_topology.png` | Screenshot of the topology |
+| `basic_wireless_network.pkt` | Cisco Packet Tracer simulation file |
+| `screenshots/basic_wireless_networky.png` | Screenshot of the topology |
