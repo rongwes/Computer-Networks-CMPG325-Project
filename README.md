@@ -26,7 +26,7 @@ The project is divided into three main parts:
 
 | No. | Topology Type | Description | File |
 |-----|----------------|-------------|------|
-| 1 | [Bus Topology](#-bus-topology) | All nodes share one communication backbone through a hub. | `bus_topology.pkt` |
+| 1 | [Bus Topology](#-bus-topology) | All nodes share one communication backbone through switches. | `bus_topology.pkt` |
 | 2 | [Mesh Topology](#-mesh-topology) | Multiple connections between nodes for redundancy. | `mesh_topology.pkt` |
 | 3 | [Star Topology](#-star-topology) | Each device connects to a central switch, improving performance. | `star_topology.pkt` | 
 | 4 | [Ring Topology](#-ring-topology) | Devices form a closed loop for equal data access. | `ring_topology.pkt` |
